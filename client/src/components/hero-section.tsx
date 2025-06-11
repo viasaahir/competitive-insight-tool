@@ -1,4 +1,5 @@
 import { Circle } from "lucide-react";
+import sanofiLogo from "@assets/sanofi_1749665625074.png";
 
 const tableOfContents = [
   { label: "Digital Strategy & Operations' Note", id: "executive-summary" },
@@ -44,6 +45,15 @@ export default function HeroSection() {
       </div>
 
       <div className="relative z-10 text-center text-white px-6 max-w-6xl mx-auto">
+        {/* Sanofi Logo */}
+        <div className="mb-8">
+          <img 
+            src={sanofiLogo} 
+            alt="Sanofi" 
+            className="h-16 md:h-20 mx-auto object-contain"
+          />
+        </div>
+        
         <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
           Q2 2025 Competitive Market Intelligence:<br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-300 to-cyan-300">
