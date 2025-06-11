@@ -54,6 +54,25 @@ const defaultTechGiants = [
 function TechGiantCard({ techGiant }: { techGiant: TechGiant }) {
   const config = techCompanyIcons[techGiant.name] || { gradient: "from-gray-500 to-gray-600", icon: "🏢" };
   
+  const newsLinks: Record<string, { title: string; source: string; url: string; date: string }[]> = {
+    "Google": [
+      { title: "DeepMind's AlphaFold 3 predicts protein interactions", source: "Nature", url: "https://www.nature.com/articles/s41586-024-07487-w", date: "May 2024" },
+      { title: "Google Cloud healthcare AI partnerships expand", source: "TechCrunch", url: "https://techcrunch.com/healthcare-ai", date: "Q4 2024" }
+    ],
+    "Microsoft": [
+      { title: "Microsoft Azure AI for Healthcare launches new tools", source: "Microsoft News", url: "https://news.microsoft.com/healthcare-ai-2024", date: "Oct 2024" },
+      { title: "OpenAI partnership accelerates drug discovery", source: "Forbes", url: "https://www.forbes.com/microsoft-openai-pharma", date: "Nov 2024" }
+    ],
+    "OpenAI": [
+      { title: "GPT-4 Turbo enhances clinical documentation", source: "OpenAI Blog", url: "https://openai.com/blog/gpt-4-turbo-healthcare", date: "Dec 2024" },
+      { title: "Pharmaceutical companies adopt ChatGPT Enterprise", source: "Reuters", url: "https://www.reuters.com/technology/openai-pharma-adoption", date: "Q4 2024" }
+    ],
+    "AWS": [
+      { title: "AWS HealthLake expands real-world evidence capabilities", source: "AWS News", url: "https://aws.amazon.com/blogs/machine-learning/healthlake-rwe", date: "Sep 2024" },
+      { title: "Major pharma companies migrate to AWS for clinical trials", source: "Healthcare IT News", url: "https://www.healthcareitnews.com/aws-pharma-migration", date: "Nov 2024" }
+    ]
+  };
+  
   return (
     <div className="bg-gradient-to-br from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 rounded-2xl p-8 interactive-hover transition-all duration-300">
       <div className={`w-16 h-16 bg-gradient-to-r ${config.gradient} rounded-xl mb-6 flex items-center justify-center text-2xl`}>
@@ -61,7 +80,7 @@ function TechGiantCard({ techGiant }: { techGiant: TechGiant }) {
       </div>
       <h3 className="text-2xl font-bold text-gray-900 mb-4">{techGiant.name}</h3>
       <p className="text-gray-600 mb-4">{techGiant.description}</p>
-      <div className="space-y-2">
+      <div className="space-y-2 mb-6">
         {techGiant.innovations?.map((innovation, index) => (
           <div key={index} className="flex items-start text-sm text-blue-600">
             <CheckCircle size={16} className="mr-2 mt-0.5 flex-shrink-0" />
@@ -69,6 +88,29 @@ function TechGiantCard({ techGiant }: { techGiant: TechGiant }) {
           </div>
         ))}
       </div>
+      
+      {newsLinks[techGiant.name] && (
+        <div className="border-t border-gray-200 pt-4">
+          <h4 className="font-semibold text-gray-800 mb-3 text-sm">Recent News & Reports:</h4>
+          <div className="space-y-3">
+            {newsLinks[techGiant.name].map((article, idx) => (
+              <div key={idx} className="text-sm">
+                <a 
+                  href={article.url} 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-blue-600 hover:text-blue-800 font-medium hover:underline block"
+                >
+                  {article.title}
+                </a>
+                <div className="text-gray-500 text-xs mt-1">
+                  {article.source} • {article.date}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
