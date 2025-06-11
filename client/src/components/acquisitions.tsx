@@ -10,39 +10,39 @@ const partnershipTypeColors: Record<string, string> = {
 
 const companyLogos: Record<string, { logo: string; alt: string }> = {
   "Roche": { 
-    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF0000' d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E",
+    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Crect width='100' height='40' fill='%234B9F44'/%3E%3Ctext x='50' y='25' font-family='Arial,sans-serif' font-size='14' font-weight='bold' text-anchor='middle' fill='white'%3ERoche%3C/text%3E%3C/svg%3E",
     alt: "Roche" 
   },
   "Bayer": { 
-    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%2300A651'/%3E%3Cpath fill='white' d='M7 8h2v8H7zm4-2h2v12h-2zm4 4h2v8h-2z'/%3E%3C/svg%3E",
+    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Crect width='100' height='40' fill='%2300A651'/%3E%3Ccircle cx='15' cy='20' r='8' fill='white'/%3E%3Cpath d='M15 16l-2 2h4z' fill='%2300A651'/%3E%3Ctext x='35' y='25' font-family='Arial,sans-serif' font-size='12' font-weight='bold' text-anchor='start' fill='white'%3EBAYER%3C/text%3E%3C/svg%3E",
     alt: "Bayer" 
   },
   "Sanofi": { 
-    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%23FF6600'/%3E%3Cpath fill='white' d='M8 8h8v2H8zm0 4h6v2H8zm0 4h4v2H8z'/%3E%3C/svg%3E",
+    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Crect width='100' height='40' fill='%23662D91'/%3E%3Ctext x='50' y='25' font-family='Arial,sans-serif' font-size='12' font-weight='bold' text-anchor='middle' fill='white'%3ESanofi%3C/text%3E%3C/svg%3E",
     alt: "Sanofi" 
   },
   "Johnson & Johnson": { 
-    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230073E6'/%3E%3Cpath fill='white' d='M4 6h16v2H4zm0 5h12v2H4zm0 5h8v2H4z'/%3E%3C/svg%3E",
+    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Crect width='100' height='40' fill='%23CE2029'/%3E%3Ctext x='50' y='18' font-family='Arial,sans-serif' font-size='8' font-weight='bold' text-anchor='middle' fill='white'%3EJohnson%3C/text%3E%3Ctext x='50' y='30' font-family='Arial,sans-serif' font-size='8' font-weight='bold' text-anchor='middle' fill='white'%3E%26 Johnson%3C/text%3E%3C/svg%3E",
     alt: "Johnson & Johnson" 
   },
   "Caris Life Sciences": {
-    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%234A90E2'/%3E%3Cpath fill='white' d='M7 7h10v10H7z'/%3E%3C/svg%3E",
+    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Crect width='100' height='40' fill='%23004B87'/%3E%3Cpath d='M15 12l5 8-5 8-5-8z' fill='white'/%3E%3Ctext x='30' y='18' font-family='Arial,sans-serif' font-size='7' font-weight='bold' text-anchor='start' fill='white'%3ECARIS%3C/text%3E%3Ctext x='30' y='28' font-family='Arial,sans-serif' font-size='6' text-anchor='start' fill='white'%3ELife Sciences%3C/text%3E%3C/svg%3E",
     alt: "Caris Life Sciences"
   },
   "Rad AI": {
-    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%236B46C1'/%3E%3Cpath fill='white' d='M8 8h8v8H8z'/%3E%3C/svg%3E",
+    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Crect width='100' height='40' fill='%236B46C1'/%3E%3Ccircle cx='15' cy='20' r='6' fill='white'/%3E%3Cpath d='M12 18h6v4h-6z' fill='%236B46C1'/%3E%3Ctext x='30' y='25' font-family='Arial,sans-serif' font-size='12' font-weight='bold' text-anchor='start' fill='white'%3ERadAI%3C/text%3E%3C/svg%3E",
     alt: "Rad AI"
   },
   "OpenAI": {
-    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2300A67E' d='M22.282 9.821a5.985 5.985 0 00-.516-4.91 6.046 6.046 0 00-6.51-2.9A6.065 6.065 0 004.981 4.18a5.985 5.985 0 00-3.998 2.9 6.046 6.046 0 00.743 7.097 5.98 5.98 0 00.51 4.911 6.051 6.051 0 006.515 2.9A5.985 5.985 0 0013.26 24a6.056 6.056 0 005.772-4.206 5.99 5.99 0 003.997-2.9 6.056 6.056 0 00-.747-7.073zM13.26 22.43a4.476 4.476 0 01-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 00.392-.681v-6.737l2.02 1.168a.071.071 0 01.038.052v5.583a4.504 4.504 0 01-4.494 4.494zM3.6 18.304a4.47 4.47 0 01-.535-3.014l.142.085 4.783 2.759a.771.771 0 00.78 0l5.843-3.369v2.332a.08.08 0 01-.033.062L9.74 19.95a4.5 4.5 0 01-6.14-1.646zM2.34 7.896a4.508 4.508 0 012.366-1.973V11.6a.766.766 0 00.388.676l5.815 3.355-2.02 1.168a.076.076 0 01-.071 0l-4.83-2.786A4.504 4.504 0 012.34 7.872v.024zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 01.071 0l4.83 2.791a4.494 4.494 0 01-.676 8.105v-5.678a.79.79 0 00-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 00-.785 0L9.409 9.23V6.897a.066.066 0 01.028-.061l4.83-2.787a4.5 4.5 0 016.68 4.66l-.004.055zm-16.268 4.5L2.299 11.06a.077.077 0 01-.038-.057V5.425a4.493 4.493 0 017.375-3.453l-.142.08L4.715 4.81a.795.795 0 00-.393.681l-.001 6.75zm1.096-2.37l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.607-1.5-.005-2.999z'/%3E%3C/svg%3E",
+    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Crect width='100' height='40' fill='%23000000'/%3E%3Ccircle cx='15' cy='20' r='8' fill='none' stroke='white' stroke-width='2'/%3E%3Cpath d='M12 16l6 4-6 4z' fill='white'/%3E%3Ctext x='30' y='25' font-family='Arial,sans-serif' font-size='11' font-weight='bold' text-anchor='start' fill='white'%3EOpenAI%3C/text%3E%3C/svg%3E",
     alt: "OpenAI"
   },
   "Formation Bio": {
-    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%2310B981'/%3E%3Cpath fill='white' d='M9 7h6v2H9zm-2 4h10v2H7zm2 4h6v2H9z'/%3E%3C/svg%3E",
+    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Crect width='100' height='40' fill='%2310B981'/%3E%3Cpath d='M12 12h6v16h-6zm8-4h6v20h-6z' fill='white'/%3E%3Ctext x='30' y='18' font-family='Arial,sans-serif' font-size='7' font-weight='bold' text-anchor='start' fill='white'%3EFormation%3C/text%3E%3Ctext x='30' y='28' font-family='Arial,sans-serif' font-size='8' font-weight='bold' text-anchor='start' fill='white'%3EBio%3C/text%3E%3C/svg%3E",
     alt: "Formation Bio"
   },
   "Cambridge Quantum Computing": {
-    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%238B5CF6'/%3E%3Cpath fill='white' d='M6 6h12v12H6z'/%3E%3C/svg%3E",
+    logo: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40'%3E%3Crect width='100' height='40' fill='%231E3A8A'/%3E%3Cpath d='M8 16l4-4 4 4-4 4z M16 16l4-4 4 4-4 4z' fill='white'/%3E%3Ctext x='30' y='18' font-family='Arial,sans-serif' font-size='6' font-weight='bold' text-anchor='start' fill='white'%3ECambridge%3C/text%3E%3Ctext x='30' y='28' font-family='Arial,sans-serif' font-size='6' font-weight='bold' text-anchor='start' fill='white'%3EQuantum%3C/text%3E%3C/svg%3E",
     alt: "Cambridge Quantum Computing"
   }
 };
