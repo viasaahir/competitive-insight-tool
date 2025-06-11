@@ -55,7 +55,7 @@ export default function HeroSection() {
         </p>
         
         {/* Table of Contents */}
-        <div className="glass-effect rounded-2xl p-8 max-w-2xl mx-auto">
+        <div className="glass-effect rounded-2xl p-8 max-w-2xl mx-auto mb-8">
           <h2 className="text-2xl font-semibold mb-6 text-left">Table of Contents</h2>
           <ul className="text-left space-y-3 text-gray-200">
             {tableOfContents.map((item, index) => (
