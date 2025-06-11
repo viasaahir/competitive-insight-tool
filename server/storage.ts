@@ -199,6 +199,7 @@ export class MemStorage implements IStorage {
       ...insertCompany,
       id,
       createdAt: new Date(),
+      logo: insertCompany.logo || null,
     };
     this.companies.set(id, company);
     return company;

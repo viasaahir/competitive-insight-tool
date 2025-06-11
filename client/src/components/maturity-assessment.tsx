@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { Company } from "@shared/schema";
@@ -96,7 +96,7 @@ export default function MaturityAssessment() {
 
   // Filter companies based on selected filters
   let filteredCompanies = companies;
-  if (companyFilter) {
+  if (companyFilter && companyFilter !== "all") {
     filteredCompanies = filteredCompanies.filter(c => c.category === companyFilter);
   }
 
@@ -115,7 +115,7 @@ export default function MaturityAssessment() {
               <SelectValue placeholder="All Companies" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Companies</SelectItem>
+              <SelectItem value="all">All Companies</SelectItem>
               <SelectItem value="disruptors">Digital Disruptors</SelectItem>
               <SelectItem value="integrators">Digital Integrators</SelectItem>
               <SelectItem value="followers">Digital Followers</SelectItem>
@@ -126,7 +126,7 @@ export default function MaturityAssessment() {
               <SelectValue placeholder="All Categories" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Categories</SelectItem>
+              <SelectItem value="all">All Categories</SelectItem>
               <SelectItem value="discovery">Drug Discovery</SelectItem>
               <SelectItem value="design">Clinical Trial Design</SelectItem>
               <SelectItem value="operations">Clinical Trial Operations</SelectItem>
@@ -151,7 +151,7 @@ export default function MaturityAssessment() {
               </thead>
               <tbody>
                 {Object.entries(companiesByCategory).map(([category, categoryCompanies]) => (
-                  <React.Fragment key={category}>
+                  <tbody key={category}>
                     {/* Category Header */}
                     <tr className={`border-b border-l-4 ${getCategoryColor(category)}`}>
                       <td className={`px-6 py-4 font-semibold ${getCategoryBg(category)}`}>
@@ -165,7 +165,7 @@ export default function MaturityAssessment() {
                     
                     {/* Company Rows */}
                     {categoryCompanies
-                      .filter(company => !companyFilter || company.category === companyFilter)
+                      .filter(company => !companyFilter || companyFilter === "all" || company.category === companyFilter)
                       .map((company) => (
                       <tr key={company.id} className="border-b hover:bg-gray-50 transition-colors">
                         <td className="px-6 py-4 font-medium">{company.name}</td>
@@ -176,7 +176,7 @@ export default function MaturityAssessment() {
                         <td className={`px-4 py-4 text-center ${getCommitmentColor(company.commitmentLevels?.patientSegmentation || "")}`}></td>
                       </tr>
                     ))}
-                  </React.Fragment>
+                  </tbody>
                 ))}
               </tbody>
             </table>
