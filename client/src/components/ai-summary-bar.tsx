@@ -1,9 +1,14 @@
 import { useState } from "react";
-import { Search, Sparkles, TrendingUp, Building2, Users, Lightbulb } from "lucide-react";
+import { Search, Sparkles, TrendingUp, Building2, Users, Lightbulb, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 const suggestions = [
+  {
+    icon: <FileText className="w-4 h-4" />,
+    text: "Executive Summary",
+    summary: "Comprehensive overview of pharmaceutical industry digital transformation, AI investments, maturity rankings, and strategic outlook."
+  },
   {
     icon: <Building2 className="w-4 h-4" />,
     text: "Tech Giants position in pharma investments",
