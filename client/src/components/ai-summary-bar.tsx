@@ -50,7 +50,7 @@ export default function AISummaryBar() {
         <div className="text-center mb-6">
           <div className="flex items-center justify-center mb-3">
             <Sparkles className="w-6 h-6 text-purple-600 mr-2" />
-            <h2 className="text-2xl font-bold text-gray-800">
+            <h2 className="text-3xl font-bold text-purple-600">
               <span className="font-black">A</span>sk<span className="font-black">I</span>nsight
             </h2>
           </div>

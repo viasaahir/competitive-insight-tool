@@ -72,7 +72,9 @@ function PyramidTier({
           const logo = companyLogos[company.name] || { color: "bg-gray-500", initials: company.name.substring(0, 2) };
           return (
             <div key={company.id} className="bg-white/10 rounded-lg p-3 text-center">
-              <div className={`w-${companies.length <= 3 ? '12 h-12' : companies.length <= 4 ? '10 h-10' : '8 h-8'} ${logo.color} rounded-lg mx-auto mb-2`}></div>
+              <div className={`w-${companies.length <= 3 ? '12 h-12' : companies.length <= 4 ? '10 h-10' : '8 h-8'} ${logo.color} rounded-lg mx-auto mb-2 flex items-center justify-center text-white font-bold text-${companies.length <= 3 ? 'sm' : 'xs'}`}>
+                {logo.initials}
+              </div>
               <span className={`text-${companies.length <= 3 ? 'sm' : 'xs'}`}>{company.name}</span>
             </div>
           );
