@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { ChevronUp } from "lucide-react";
 import NavigationMenu from "@/components/navigation-menu";
 import HeroSection from "@/components/hero-section";
 import AISummaryBar from "@/components/ai-summary-bar";
@@ -12,10 +13,27 @@ import FutureOutlook from "@/components/future-outlook";
 import DigitalIPNews from "@/components/digital-ip-news";
 
 export default function Dashboard() {
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
   useEffect(() => {
     // Set page title
     document.title = "Q2 2025 Competitive Market Intelligence: Digital Pharma Landscape";
+
+    // Show/hide scroll to top button based on scroll position
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 400);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -33,6 +51,17 @@ export default function Dashboard() {
         <FutureOutlook />
         <DigitalIPNews />
       </main>
+
+      {/* Scroll to Top Button */}
+      {showScrollTop && (
+        <button
+          onClick={scrollToTop}
+          className="fixed bottom-20 right-6 z-40 bg-[var(--pharma-purple-900)] hover:bg-[var(--pharma-purple-800)] text-white p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
+          aria-label="Scroll to top"
+        >
+          <ChevronUp className="w-5 h-5" />
+        </button>
+      )}
 
       {/* Footer */}
       <footer className="bg-[var(--pharma-purple-900)] text-white py-12">
