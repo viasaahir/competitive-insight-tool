@@ -31,17 +31,70 @@ export default function AISummaryBar() {
   const [selectedSuggestion, setSelectedSuggestion] = useState<typeof suggestions[0] | null>(null);
   const [isSearching, setIsSearching] = useState(false);
 
-  const handleSuggestionClick = (suggestion: typeof suggestions[0]) => {
-    setSelectedSuggestion(suggestion);
+  const handleSuggestionClick = async (suggestion: typeof suggestions[0]) => {
     setQuery(suggestion.text);
     setIsSearching(true);
-    setTimeout(() => setIsSearching(false), 1000);
+    
+    try {
+      const response = await fetch('/api/ai-insights', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ query: suggestion.text }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setSelectedSuggestion({
+          text: suggestion.text,
+          summary: data.response,
+          icon: suggestion.icon
+        });
+      } else {
+        setSelectedSuggestion(suggestion);
+      }
+    } catch (error) {
+      setSelectedSuggestion(suggestion);
+    }
+    setIsSearching(false);
   };
 
-  const handleSearch = () => {
+  const handleSearch = async () => {
     if (!query.trim()) return;
+    
     setIsSearching(true);
-    setTimeout(() => setIsSearching(false), 1000);
+    try {
+      const response = await fetch('/api/ai-insights', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ query: query.trim() }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setSelectedSuggestion({
+          text: query,
+          summary: data.response,
+          icon: <Search className="w-4 h-4" />
+        });
+      } else {
+        setSelectedSuggestion({
+          text: query,
+          summary: "Unable to process your query at this time. Please try asking about company rankings, partnerships, investment trends, or digital transformation scores.",
+          icon: <Search className="w-4 h-4" />
+        });
+      }
+    } catch (error) {
+      setSelectedSuggestion({
+        text: query,
+        summary: "Error processing your query. Please try asking about company rankings, partnerships, investment trends, or digital transformation scores.",
+        icon: <Search className="w-4 h-4" />
+      });
+    }
+    setIsSearching(false);
   };
 
   return (
