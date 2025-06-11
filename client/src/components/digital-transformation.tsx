@@ -76,9 +76,16 @@ function PyramidTier({
         {companies.map((company) => {
           const logo = companyLogos[company.name] || { color: "bg-gray-500", initials: company.name.substring(0, 2) };
           const isSmallGrid = companies.length > 4;
+          
+          // Use tier-based colors instead of individual brand colors
+          let tierColor = "bg-white/20";
+          if (tier === "Tier 1") tierColor = "bg-emerald-500";
+          else if (tier === "Tier 2") tierColor = "bg-blue-500";
+          else if (tier === "Tier 3") tierColor = "bg-amber-500";
+          
           return (
             <div key={company.id} className="bg-white/10 rounded-lg p-3 text-center">
-              <div className={`${isSmallGrid ? 'w-8 h-8' : 'w-12 h-12'} ${logo.color} rounded-lg mx-auto mb-2 flex items-center justify-center text-white font-bold ${isSmallGrid ? 'text-xs' : 'text-sm'}`}>
+              <div className={`${isSmallGrid ? 'w-8 h-8' : 'w-12 h-12'} ${tierColor} rounded-lg mx-auto mb-2 flex items-center justify-center text-white font-bold ${isSmallGrid ? 'text-xs' : 'text-sm'}`}>
                 {logo.initials}
               </div>
               <span className={`${isSmallGrid ? 'text-xs' : 'text-sm'}`}>{company.name}</span>
