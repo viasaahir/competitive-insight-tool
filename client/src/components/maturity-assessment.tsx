@@ -155,17 +155,17 @@ export default function MaturityAssessment() {
         item.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
         item.keyPartnership.toLowerCase().includes(searchQuery.toLowerCase());
       
-      const matchesScore = !scoreFilter || 
+      const matchesScore = !scoreFilter || scoreFilter === "all" ||
         (scoreFilter === "leaders" && item.overallScore >= 85) ||
         (scoreFilter === "strong" && item.overallScore >= 70 && item.overallScore < 85) ||
         (scoreFilter === "moderate" && item.overallScore >= 60 && item.overallScore < 70) ||
         (scoreFilter === "emerging" && item.overallScore < 60);
       
-      const matchesCategory = !categoryFilter || item.category.toLowerCase() === categoryFilter;
+      const matchesCategory = !categoryFilter || categoryFilter === "all" || item.category.toLowerCase() === categoryFilter;
       
-      const matchesCompany = !companyFilter || item.company === companyFilter;
+      const matchesCompany = !companyFilter || companyFilter === "all" || item.company === companyFilter;
       
-      const matchesSubcategory = !subcategoryFilter ||
+      const matchesSubcategory = !subcategoryFilter || subcategoryFilter === "all" ||
         (subcategoryFilter === "investment" && item.financialInvestment >= 20) ||
         (subcategoryFilter === "talent" && item.aiTalent >= 20) ||
         (subcategoryFilter === "partnerships" && item.partnerships >= 20) ||
@@ -301,7 +301,7 @@ export default function MaturityAssessment() {
                 <SelectValue placeholder="Company" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Companies</SelectItem>
+                <SelectItem value="all">All Companies</SelectItem>
                 {scorecardData.map(item => (
                   <SelectItem key={item.company} value={item.company}>{item.company}</SelectItem>
                 ))}
@@ -312,7 +312,7 @@ export default function MaturityAssessment() {
                 <SelectValue placeholder="Subcategory" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Subcategories</SelectItem>
+                <SelectItem value="all">All Subcategories</SelectItem>
                 <SelectItem value="investment">High Investment (20+)</SelectItem>
                 <SelectItem value="talent">Strong Talent (20+)</SelectItem>
                 <SelectItem value="partnerships">Active Partnerships (20+)</SelectItem>
