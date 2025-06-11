@@ -50,9 +50,11 @@ export default function AISummaryBar() {
         <div className="text-center mb-6">
           <div className="flex items-center justify-center mb-3">
             <Sparkles className="w-6 h-6 text-purple-600 mr-2" />
-            <h2 className="text-2xl font-bold text-gray-800">AI-Powered Insights</h2>
+            <h2 className="text-2xl font-bold text-gray-800">
+              <span className="font-black">A</span>sk<span className="font-black">I</span>nsight
+            </h2>
           </div>
-          <p className="text-gray-600">What would you like to know about the pharmaceutical digital landscape?</p>
+          <p className="text-gray-600">What would you like to know?</p>
         </div>
 
         {/* Search Bar */}
@@ -89,11 +91,11 @@ export default function AISummaryBar() {
                   {suggestion.icon}
                 </div>
                 <span className="ml-2 text-sm font-medium text-gray-700 group-hover:text-purple-700">
-                  Explore
+                  {suggestion.text}
                 </span>
               </div>
               <p className="text-sm text-gray-600 group-hover:text-gray-800">
-                {suggestion.text}
+                Explore more
               </p>
             </button>
           ))}

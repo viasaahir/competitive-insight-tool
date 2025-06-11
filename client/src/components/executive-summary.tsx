@@ -1,4 +1,5 @@
 import { Circle } from "lucide-react";
+import sanofiLogo from "@assets/logo_1749659795012.png";
 
 export default function ExecutiveSummary() {
   return (
@@ -13,7 +14,7 @@ export default function ExecutiveSummary() {
           <div>
             {/* Progressive dots visualization */}
             <div className="flex items-center mb-8">
-              <div className="flex space-x-2">
+              <div className="flex space-x-2 mr-6">
                 {[...Array(7)].map((_, index) => (
                   <Circle
                     key={index}
@@ -26,6 +27,13 @@ export default function ExecutiveSummary() {
                     fill="currentColor"
                   />
                 ))}
+              </div>
+              <div className="flex-shrink-0">
+                <img 
+                  src={sanofiLogo} 
+                  alt="Sanofi" 
+                  className="h-12 w-auto"
+                />
               </div>
             </div>
           </div>
