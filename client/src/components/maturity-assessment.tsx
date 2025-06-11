@@ -217,7 +217,55 @@ export default function MaturityAssessment() {
         <h2 className="text-4xl font-bold text-[var(--pharma-purple-900)] mb-4">
           Overall 2024 Digital Maturity and 2025 External Digital Initiatives Trend Evaluation of Large-Cap Pharmaceuticals Companies
         </h2>
-        <p className="text-xl text-gray-600 mb-12">Executive dashboard with interactive visualizations and comprehensive filtering</p>
+        <p className="text-xl text-gray-600 mb-8">Executive dashboard with interactive visualizations and comprehensive filtering</p>
+
+        {/* Executive Insights & Assessment Methodology */}
+        <div className="grid md:grid-cols-2 gap-8 mb-12">
+          <div className="bg-white rounded-xl p-6 shadow-lg">
+            <h3 className="text-lg font-semibold text-gray-800 mb-4">Executive Insights</h3>
+            <div className="space-y-4">
+              <div className="p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
+                <h4 className="font-semibold text-green-800">Top Performers</h4>
+                <p className="text-sm text-green-700">Roche, Sanofi, and Novartis lead with comprehensive AI strategies and significant investments.</p>
+              </div>
+              <div className="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                <h4 className="font-semibold text-blue-800">Investment Leaders</h4>
+                <p className="text-sm text-blue-700">Total industry investment exceeds $5B+ with focus on strategic partnerships and acquisitions.</p>
+              </div>
+              <div className="p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-500">
+                <h4 className="font-semibold text-yellow-800">Growth Opportunities</h4>
+                <p className="text-sm text-yellow-700">Patent filing acceleration and talent acquisition remain key competitive advantages.</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-xl p-6 shadow-lg">
+            <h3 className="text-lg font-semibold text-gray-800 mb-4">Assessment Methodology</h3>
+            <div className="space-y-3">
+              <div className="flex items-center">
+                <div className="w-4 h-4 bg-green-500 rounded mr-3"></div>
+                <span className="text-sm">Leaders (85-100): Comprehensive AI transformation with significant investments</span>
+              </div>
+              <div className="flex items-center">
+                <div className="w-4 h-4 bg-blue-500 rounded mr-3"></div>
+                <span className="text-sm">Strong (70-84): Advanced digital initiatives with strategic focus</span>
+              </div>
+              <div className="flex items-center">
+                <div className="w-4 h-4 bg-yellow-500 rounded mr-3"></div>
+                <span className="text-sm">Moderate (60-79): Developing capabilities with targeted investments</span>
+              </div>
+              <div className="flex items-center">
+                <div className="w-4 h-4 bg-orange-500 rounded mr-3"></div>
+                <span className="text-sm">Emerging (50-69): Early-stage adoption with foundational initiatives</span>
+              </div>
+            </div>
+            <div className="mt-4 p-3 bg-gray-50 rounded-lg">
+              <p className="text-xs text-gray-600">
+                <strong>Data Sources:</strong> Public financial filings, partnership announcements, patent databases, and talent acquisition reports (2023-2024)
+              </p>
+            </div>
+          </div>
+        </div>
 
         {/* Executive Summary Cards */}
         <div className="grid md:grid-cols-4 gap-6 mb-8">
@@ -345,9 +393,9 @@ export default function MaturityAssessment() {
         </div>
 
         {/* Visualization Dashboard */}
-        <div className="grid lg:grid-cols-3 gap-8 mb-8">
+        <div className="mb-8">
           {/* Overall Scores Bar Chart */}
-          <div className="lg:col-span-2 bg-white rounded-xl p-6 shadow-lg">
+          <div className="bg-white rounded-xl p-6 shadow-lg">
             <h3 className="text-lg font-semibold text-gray-800 mb-4">Overall Digital AI Transformation Scores</h3>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={chartData}>
@@ -357,29 +405,6 @@ export default function MaturityAssessment() {
                 <Tooltip formatter={(value, name) => [value, name === 'overall' ? 'Overall Score' : name]} />
                 <Bar dataKey="overall" fill="#8b5cf6" />
               </BarChart>
-            </ResponsiveContainer>
-          </div>
-
-          {/* Category Distribution Pie Chart */}
-          <div className="bg-white rounded-xl p-6 shadow-lg">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Category Distribution</h3>
-            <ResponsiveContainer width="100%" height={300}>
-              <PieChart>
-                <Pie
-                  data={pieData}
-                  dataKey="value"
-                  nameKey="name"
-                  cx="50%"
-                  cy="50%"
-                  outerRadius={80}
-                  label={({ name, value }) => `${name}: ${value}`}
-                >
-                  {pieData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
-                </Pie>
-                <Tooltip />
-              </PieChart>
             </ResponsiveContainer>
           </div>
         </div>
@@ -423,7 +448,6 @@ export default function MaturityAssessment() {
                       <div className="space-y-1">
                         <Progress value={(item.financialInvestment / 25) * 100} className="h-2" />
                         <span className="text-sm font-medium">{item.financialInvestment}/25</span>
-                        <div className="text-xs text-gray-500">{item.investmentAmount}</div>
                       </div>
                     </td>
                     <td className="px-4 py-4 text-center">
@@ -442,7 +466,6 @@ export default function MaturityAssessment() {
                       <div className="space-y-1">
                         <Progress value={(item.patents / 25) * 100} className="h-2" />
                         <span className="text-sm font-medium">{item.patents}/25</span>
-                        <div className="text-xs text-gray-500">{item.patentGrowth}</div>
                       </div>
                     </td>
                     <td className="px-4 py-4 text-center">
@@ -455,53 +478,7 @@ export default function MaturityAssessment() {
           </div>
         </div>
 
-        {/* Executive Insights & Legend */}
-        <div className="grid md:grid-cols-2 gap-8">
-          <div className="bg-white rounded-xl p-6 shadow-lg">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Executive Insights</h3>
-            <div className="space-y-4">
-              <div className="p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
-                <h4 className="font-semibold text-green-800">Top Performers</h4>
-                <p className="text-sm text-green-700">Roche, Sanofi, and Novartis lead with comprehensive AI strategies and significant investments.</p>
-              </div>
-              <div className="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
-                <h4 className="font-semibold text-blue-800">Investment Leaders</h4>
-                <p className="text-sm text-blue-700">Total industry investment exceeds $5B+ with focus on strategic partnerships and acquisitions.</p>
-              </div>
-              <div className="p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-500">
-                <h4 className="font-semibold text-yellow-800">Growth Opportunities</h4>
-                <p className="text-sm text-yellow-700">Patent filing acceleration and talent acquisition remain key competitive advantages.</p>
-              </div>
-            </div>
-          </div>
 
-          <div className="bg-white rounded-xl p-6 shadow-lg">
-            <h3 className="text-lg font-semibold text-gray-800 mb-4">Assessment Methodology</h3>
-            <div className="space-y-3">
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-green-500 rounded mr-3"></div>
-                <span className="text-sm">Leaders (85-100): Comprehensive AI transformation with significant investments</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-blue-500 rounded mr-3"></div>
-                <span className="text-sm">Strong (70-84): Advanced digital initiatives with strategic focus</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-yellow-500 rounded mr-3"></div>
-                <span className="text-sm">Moderate (60-79): Developing capabilities with targeted investments</span>
-              </div>
-              <div className="flex items-center">
-                <div className="w-4 h-4 bg-orange-500 rounded mr-3"></div>
-                <span className="text-sm">Emerging (50-69): Early-stage adoption with foundational initiatives</span>
-              </div>
-            </div>
-            <div className="mt-4 p-3 bg-gray-50 rounded-lg">
-              <p className="text-xs text-gray-600">
-                <strong>Data Sources:</strong> Public financial filings, partnership announcements, patent databases, and talent acquisition reports (2023-2024)
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );
