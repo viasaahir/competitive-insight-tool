@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import NavigationMenu from "@/components/navigation-menu";
 import HeroSection from "@/components/hero-section";
+import AISummaryBar from "@/components/ai-summary-bar";
 import ExecutiveSummary from "@/components/executive-summary";
 import DigitalTransformation from "@/components/digital-transformation";
 import MaturityAssessment from "@/components/maturity-assessment";
@@ -22,6 +23,7 @@ export default function Dashboard() {
       
       <main>
         <HeroSection />
+        <AISummaryBar />
         <ExecutiveSummary />
         <DigitalTransformation />
         <MaturityAssessment />

@@ -104,7 +104,7 @@ export default function MaturityAssessment() {
     <section id="maturity-assessment" className="section-padding bg-gray-50">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-4xl font-bold text-[var(--pharma-purple-900)] mb-4">
-          Overall 2023 Digital maturity and 2024 External Digital Initiatives trend evaluation of Large-Cap Pharmaceuticals companies
+          Overall 2024 Digital Maturity and 2025 External Digital Initiatives Trend Evaluation of Large-Cap Pharmaceuticals Companies
         </h2>
         <p className="text-xl text-gray-600 mb-12">Interactive assessment matrix showing commitment levels across key digital categories</p>
 
@@ -143,10 +143,14 @@ export default function MaturityAssessment() {
                 <tr className="bg-[var(--pharma-purple-600)] text-white">
                   <th className="px-6 py-4 text-left font-semibold min-w-64">Large-Cap Pharma Companies (&gt; $100B)</th>
                   <th className="px-4 py-4 text-center font-semibold min-w-48">2023 Digital Maturity Assessment and Readiness Scoring by CB Insights</th>
-                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">Drug Discovery</th>
                   <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">Clinical Trial Design</th>
-                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">Clinical Trial Operations</th>
-                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">Patient segmentation</th>
+                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">Patient Recruitment</th>
+                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">Drug Discovery</th>
+                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">Drug Development</th>
+                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">Commercial</th>
+                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">Vaccines</th>
+                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">Manufacturing and Supply</th>
+                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">Patient Wellness</th>
                 </tr>
               </thead>
               <tbody>

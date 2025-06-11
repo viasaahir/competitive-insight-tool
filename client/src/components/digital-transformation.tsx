@@ -112,9 +112,27 @@ export default function DigitalTransformation() {
         <h2 className="text-4xl font-bold text-[var(--pharma-purple-900)] mb-4">
           2024 Digital Pharma Dynamics: A Competitor Roundup
         </h2>
-        <p className="text-xl text-gray-600 mb-16">
-          In 2024, pharma giants continue the race to embrace AI and digital innovation, however, not all are moving at the same pace in their Digital Transformation journey.
+        <p className="text-xl text-gray-600 mb-8">
+          Digital maturity positioning across pharmaceutical companies with clear performance indicators
         </p>
+
+        {/* Performance Legend */}
+        <div className="mb-12 bg-gray-50 rounded-lg p-6">
+          <h3 className="text-lg font-semibold text-gray-800 mb-4 text-center">Digital Performance Indicators</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {Object.entries(performanceIndicators).map(([key, indicator]) => (
+              <div key={key} className={`${indicator.bgLight} rounded-lg p-4 border-l-4 ${indicator.borderColor}`}>
+                <div className="flex items-center mb-2">
+                  <div className={`w-4 h-4 rounded-full ${indicator.color} mr-3`}></div>
+                  <span className={`font-semibold capitalize ${indicator.textColor}`}>
+                    {key === "leading" ? "Leading (80-100)" : key === "middle" ? "Performing (65-79)" : "Emerging (0-64)"}
+                  </span>
+                </div>
+                <p className="text-sm text-gray-600">{indicator.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
 
         {/* Digital Transformation Pyramid */}
         <div className="pharma-gradient-light rounded-3xl p-12">
