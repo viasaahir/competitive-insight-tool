@@ -14,11 +14,7 @@ const suggestions = [
     text: "Tech Giants position in pharma investments",
     summary: "Google leads with AI-driven drug discovery platforms, Microsoft focuses on cloud infrastructure for clinical trials, and OpenAI provides language models for research automation. Combined investment exceeds $2.3B in Q4 2024."
   },
-  {
-    icon: <TrendingUp className="w-4 h-4" />,
-    text: "Digital maturity leaders vs laggards",
-    summary: "Roche (85/100) and Novartis (82/100) lead digital transformation with AI-first approaches. Traditional players like GSK (58/100) are accelerating catch-up strategies through strategic partnerships."
-  },
+
   {
     icon: <Users className="w-4 h-4" />,
     text: "Key partnerships and acquisitions trend",
