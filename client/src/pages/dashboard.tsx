@@ -9,7 +9,7 @@ import TechGiants from "@/components/tech-giants";
 import Acquisitions from "@/components/acquisitions";
 import Recommendations from "@/components/recommendations";
 import FutureOutlook from "@/components/future-outlook";
-import ContactSection from "@/components/contact-section";
+import DigitalIPNews from "@/components/digital-ip-news";
 
 export default function Dashboard() {
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function Dashboard() {
         <Acquisitions />
         <Recommendations />
         <FutureOutlook />
-        <ContactSection />
+        <DigitalIPNews />
       </main>
 
       {/* Footer */}

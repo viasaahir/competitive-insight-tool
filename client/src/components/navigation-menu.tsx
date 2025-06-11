@@ -11,7 +11,7 @@ const navigationItems = [
   { id: "acquisitions", label: "Acquisitions" },
   { id: "recommendations", label: "Recommendations" },
   { id: "outlook", label: "Future Outlook" },
-  { id: "contact", label: "Contact" },
+  { id: "digital-ip-news", label: "Digital IP & Patent News" },
 ];
 
 export default function NavigationMenu() {
