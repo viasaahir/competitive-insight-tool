@@ -1,5 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import type { Company } from "@shared/schema";
+import sanofiLogo from "@assets/sanofi_1749665625074.png";
+import johnsonLogo from "@assets/Johnson_and_Johnson_Logo.svg_1749665625075.png";
+import bayerLogo from "@assets/Bayer_1749665625075.png";
+import novartisLogo from "@assets/Novartis-Logo.wine_1749665625076.png";
+import pfizerLogo from "@assets/Pfizer_Logo_Color_RGB_1749665625077.png";
 
 const performanceIndicators = {
   leading: {
@@ -31,18 +36,18 @@ const getCompanyPerformance = (score: number) => {
   return "lagging";
 };
 
-const companyLogos: Record<string, { color: string; initials: string }> = {
+const companyLogos: Record<string, { src?: string; color: string; initials: string }> = {
   "Roche": { color: "bg-red-500", initials: "R" },
-  "Johnson & Johnson": { color: "bg-blue-600", initials: "J&J" },
-  "Bayer": { color: "bg-green-600", initials: "B" },
-  "Sanofi": { color: "bg-orange-500", initials: "S" },
+  "Johnson & Johnson": { src: johnsonLogo, color: "bg-red-600", initials: "J&J" },
+  "Bayer": { src: bayerLogo, color: "bg-green-600", initials: "B" },
+  "Sanofi": { src: sanofiLogo, color: "bg-purple-600", initials: "S" },
   "Eli Lilly": { color: "bg-red-600", initials: "EL" },
   "Amgen": { color: "bg-blue-500", initials: "A" },
   "AstraZeneca": { color: "bg-purple-600", initials: "AZ" },
   "Merck": { color: "bg-blue-400", initials: "M" },
   "AbbVie": { color: "bg-teal-500", initials: "AV" },
-  "Pfizer": { color: "bg-indigo-500", initials: "P" },
-  "Novartis": { color: "bg-red-400", initials: "N" },
+  "Pfizer": { src: pfizerLogo, color: "bg-blue-600", initials: "P" },
+  "Novartis": { src: novartisLogo, color: "bg-blue-600", initials: "N" },
   "Novo Nordisk": { color: "bg-green-400", initials: "NN" },
 };
 
@@ -72,8 +77,18 @@ function PyramidTier({
           const logo = companyLogos[company.name] || { color: "bg-gray-500", initials: company.name.substring(0, 2) };
           return (
             <div key={company.id} className="bg-white/10 rounded-lg p-3 text-center">
-              <div className={`w-${companies.length <= 3 ? '12 h-12' : companies.length <= 4 ? '10 h-10' : '8 h-8'} ${logo.color} rounded-lg mx-auto mb-2 flex items-center justify-center text-white font-bold text-${companies.length <= 3 ? 'sm' : 'xs'}`}>
-                {logo.initials}
+              <div className={`w-${companies.length <= 3 ? '12 h-12' : companies.length <= 4 ? '10 h-10' : '8 h-8'} rounded-lg mx-auto mb-2 flex items-center justify-center`}>
+                {logo.src ? (
+                  <img 
+                    src={logo.src} 
+                    alt={`${company.name} logo`}
+                    className={`w-${companies.length <= 3 ? '10 h-10' : companies.length <= 4 ? '8 h-8' : '6 h-6'} object-contain`}
+                  />
+                ) : (
+                  <div className={`w-full h-full ${logo.color} rounded-lg flex items-center justify-center text-white font-bold text-${companies.length <= 3 ? 'sm' : 'xs'}`}>
+                    {logo.initials}
+                  </div>
+                )}
               </div>
               <span className={`text-${companies.length <= 3 ? 'sm' : 'xs'}`}>{company.name}</span>
             </div>
