@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(240, 10%, 3.9%);
+  --muted: hsl(240, 4.8%, 95.9%);
+  --muted-foreground: hsl(240, 3.7%, 45.9%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(240, 10%, 3.9%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(240, 10%, 3.9%);
+  --border: hsl(240, 5.9%, 90%);
+  --input: hsl(240, 5.9%, 90%);
+  --primary: hsl(262, 83%, 58%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(240, 4.8%, 95.9%);
+  --secondary-foreground: hsl(240, 5.9%, 10%);
+  --accent: hsl(240, 4.8%, 95.9%);
+  --accent-foreground: hsl(240, 5.9%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(240, 10%, 3.9%);
+  --radius: 0.5rem;
+  
+  /* Custom pharma purple palette */
+  --pharma-purple-50: hsl(253, 100%, 97%);
+  --pharma-purple-100: hsl(248, 100%, 95%);
+  --pharma-purple-200: hsl(252, 93%, 85%);
+  --pharma-purple-300: hsl(252, 85%, 75%);
+  --pharma-purple-400: hsl(262, 83%, 70%);
+  --pharma-purple-500: hsl(262, 83%, 58%);
+  --pharma-purple-600: hsl(262, 78%, 51%);
+  --pharma-purple-700: hsl(263, 70%, 40%);
+  --pharma-purple-800: hsl(263, 69%, 32%);
+  --pharma-purple-900: hsl(264, 69%, 26%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(262, 83%, 58%);
+  --primary-foreground: hsl(210, 40%, 98%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom gradient backgrounds */
+.pharma-gradient {
+  background: linear-gradient(135deg, var(--pharma-purple-900) 0%, var(--pharma-purple-700) 50%, #8B5CF6 100%);
+}
+
+.pharma-gradient-light {
+  background: linear-gradient(135deg, var(--pharma-purple-100) 0%, var(--pharma-purple-50) 100%);
+}
+
+/* Flowing curves animation */
+@keyframes flow {
+  0%, 100% { transform: translateX(0) translateY(0) rotate(0deg); }
+  33% { transform: translateX(30px) translateY(-30px) rotate(120deg); }
+  66% { transform: translateX(-20px) translateY(20px) rotate(240deg); }
+}
+
+.flowing-curves {
+  animation: flow 20s ease-in-out infinite;
+}
+
+/* Commitment level colors for matrix */
+.commitment-extensive {
+  background-color: var(--pharma-purple-800);
+}
+
+.commitment-significant {
+  background-color: var(--pharma-purple-600);
+}
+
+.commitment-limited {
+  background-color: var(--pharma-purple-400);
+}
+
+.commitment-minimal {
+  background-color: var(--pharma-purple-200);
+}
+
+/* Interactive hover effects */
+.interactive-hover {
+  transition: all 0.3s ease;
+}
+
+.interactive-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Section padding */
+.section-padding {
+  @apply py-20 px-6;
+}
+
+/* Navigation transition */
+.nav-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Glassmorphism effect */
+.glass-effect {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--pharma-purple-50);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pharma-purple-400);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--pharma-purple-600);
+}
