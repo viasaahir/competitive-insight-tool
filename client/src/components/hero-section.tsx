@@ -1,11 +1,14 @@
 import { Circle } from "lucide-react";
 
 const tableOfContents = [
-  "Digital Strategy & Operations' Note",
-  "2024 Digital Pharma Dynamics: A Competitor Roundup",
-  "Q4 News from the Tech Giants",
-  "Q4 Digital Acquisitions and Partnerships from Big Cap Pharma Competitors",
-  "Keep in Touch with Digital IP and Patent News",
+  { label: "Digital Strategy & Operations' Note", id: "executive-summary" },
+  { label: "2024 Digital Pharma Dynamics: A Competitor Roundup", id: "digital-transformation" },
+  { label: "Digital Maturity Assessment", id: "maturity-assessment" },
+  { label: "Q4 News from the Tech Giants", id: "tech-giants" },
+  { label: "Q4 Digital Acquisitions and Partnerships from Big Cap Pharma Competitors", id: "acquisitions" },
+  { label: "Strategic Recommendations", id: "recommendations" },
+  { label: "Future Outlook", id: "outlook" },
+  { label: "Keep in Touch with Digital IP and Patent News", id: "contact" },
 ];
 
 export default function HeroSection() {
@@ -53,7 +56,7 @@ export default function HeroSection() {
         
         {/* Table of Contents */}
         <div className="glass-effect rounded-2xl p-8 max-w-2xl mx-auto">
-          <h2 className="text-2xl font-semibold mb-6 text-left">Q4 Digital Pharma Newsletter - Table of Contents</h2>
+          <h2 className="text-2xl font-semibold mb-6 text-left">Table of Contents</h2>
           <ul className="text-left space-y-3 text-gray-200">
             {tableOfContents.map((item, index) => (
               <li key={index} className="flex items-center">
@@ -68,7 +71,15 @@ export default function HeroSection() {
                   }`} 
                   fill="currentColor"
                 />
-                {item}
+                <button 
+                  onClick={() => {
+                    const element = document.getElementById(item.id);
+                    element?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="hover:text-white transition-colors cursor-pointer text-left"
+                >
+                  {item.label}
+                </button>
               </li>
             ))}
           </ul>

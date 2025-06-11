@@ -1,6 +1,36 @@
 import { useQuery } from "@tanstack/react-query";
 import type { Company } from "@shared/schema";
 
+const performanceIndicators = {
+  leading: {
+    color: "bg-green-500",
+    borderColor: "border-green-500",
+    textColor: "text-green-700",
+    bgLight: "bg-green-50",
+    description: "Digital leaders with advanced AI/ML implementation and strategic tech partnerships"
+  },
+  middle: {
+    color: "bg-blue-500", 
+    borderColor: "border-blue-500",
+    textColor: "text-blue-700",
+    bgLight: "bg-blue-50",
+    description: "Strong digital foundation with active transformation initiatives"
+  },
+  lagging: {
+    color: "bg-yellow-500",
+    borderColor: "border-yellow-500", 
+    textColor: "text-yellow-700",
+    bgLight: "bg-yellow-50",
+    description: "Traditional approaches with emerging digital catch-up strategies"
+  }
+};
+
+const getCompanyPerformance = (score: number) => {
+  if (score >= 80) return "leading";
+  if (score >= 65) return "middle";
+  return "lagging";
+};
+
 const companyLogos: Record<string, { color: string; initials: string }> = {
   "Roche": { color: "bg-red-500", initials: "R" },
   "Johnson & Johnson": { color: "bg-blue-600", initials: "J&J" },
