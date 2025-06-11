@@ -179,7 +179,7 @@ export default function TechGiants() {
   return (
     <section id="tech-giants" className="section-padding bg-white">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-4xl font-bold text-[var(--pharma-purple-900)] mb-4">Q4 News from the Tech Giants</h2>
+        <h2 className="text-4xl font-bold text-[var(--pharma-purple-900)] mb-4">Q2 News from the Tech Giants</h2>
         <p className="text-xl text-gray-600 mb-16">Key innovations and partnerships from major technology companies relevant to pharmaceutical industry</p>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
