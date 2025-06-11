@@ -151,7 +151,7 @@ export default function MaturityAssessment() {
               </thead>
               <tbody>
                 {Object.entries(companiesByCategory).map(([category, categoryCompanies]) => (
-                  <tbody key={category}>
+                  <React.Fragment key={category}>
                     {/* Category Header */}
                     <tr className={`border-b border-l-4 ${getCategoryColor(category)}`}>
                       <td className={`px-6 py-4 font-semibold ${getCategoryBg(category)}`}>
@@ -176,7 +176,7 @@ export default function MaturityAssessment() {
                         <td className={`px-4 py-4 text-center ${getCommitmentColor(company.commitmentLevels?.patientSegmentation || "")}`}></td>
                       </tr>
                     ))}
-                  </tbody>
+                  </React.Fragment>
                 ))}
               </tbody>
             </table>
