@@ -1,0 +1,130 @@
+Requirements for Competitive Market Intelligence Sway Report Recreation
+General Structure and Design Requirements
+Platform: Microsoft Sway compatible format
+Layout: Clean, modern design with consistent typography and color scheme
+Navigation: Vertical menu icon at bottom right for easy section navigation
+Header Style: Bold, clear section headers with hierarchical formatting
+Color Scheme: Professional color palette with purple gradient for visualization elements
+Responsive Design: Must work across desktop and mobile devices
+Content Sections and Components
+Cover Page / Title Section
+
+Title: "Q2 2025 Competitive Market Intelligence: Digital Pharma Landscape"
+Subtitle: "Holistic overview of Digital trends, spanning competitor collaborations, M&A and Tech providers"
+Table of Contents with bullet points
+Executive Summary / Introduction Section
+
+Brief introduction paragraph (2-3 sentences)
+Key highlights of the report
+Statement of purpose and relevance to Sanofi's AI ambitions
+Digital Transformation Classification Section
+
+Interactive pyramid visualization showing companies categorized as:
+Digital Disruptors (top tier)
+Digital Integrators (middle tier)
+Digital Followers (bottom tier)
+Company logos positioned within appropriate tiers
+Brief explanatory text for each category
+Digital Maturity Assessment Visualization
+
+Interactive table/matrix showing:
+Companies (rows): All major pharma companies with >$100B market cap
+Categories (columns): Drug Discovery, Clinical Trial Design, Clinical Trial Operations, Patient Segmentation
+Color-coded cells indicating commitment level (Extensive, Significant, Limited, Minimal)
+Numerical scoring (0-100) for overall digital maturity
+Filter functionality to sort by company, category, or commitment level
+Tech Giants' Innovations Section
+
+Dedicated subsections for each major tech company (Google, AWS, Microsoft, Snowflake, Apple, OpenAI, Meta)
+Brief paragraphs highlighting key innovations relevant to pharma
+Visual separation between each company's section
+Digital Acquisitions and Partnerships Section
+
+Organized by pharma company
+Consistent formatting for each entry:
+Company name and logo
+Partnership/acquisition details
+Deal value (when available)
+Strategic rationale
+AI/digital technology focus
+Strategic Recommendations Section (new addition)
+
+3-5 actionable recommendations based on competitive analysis
+Visual callout boxes for emphasis
+Connection to business impact
+Future Outlook Section (new addition)
+
+Predictions for next 12-18 months
+Emerging technology trends
+Potential disruptors
+Contact/Resources Section
+
+Similar to the "Keep in Touch with Digital IP and Patent News" section
+Contact information for relevant team members
+Links to additional resources
+Interactive Data Visualization Requirements
+Digital Maturity Matrix
+
+Interactive heat map showing commitment levels across categories
+Ability to filter by company or category
+Color legend explaining commitment levels
+Hover functionality to display additional details
+Digital Transformation Pyramid
+
+Interactive pyramid visualization with three tiers
+Company logos positioned within appropriate tiers
+Hover functionality to display company details and key initiatives
+Investment Trend Analysis (new visualization)
+
+Bar or line chart showing investment trends over time
+Ability to filter by company, technology area, or investment type
+Comparative view option
+Partnership Network Visualization (new visualization)
+
+Interactive network diagram showing connections between pharma companies and tech partners
+Node size indicating deal value or strategic importance
+Filtering by technology focus area
+Technical Requirements
+Data Integration
+
+Ability to update data sources without rebuilding the entire report
+Support for CSV/JSON data imports
+API connectivity options for real-time data (if available)
+Interactivity
+
+All visualizations should be interactive with filtering capabilities
+Smooth transitions between sections
+Touch-friendly controls for mobile users
+Performance
+
+Fast loading times (<3 seconds for initial load)
+Efficient rendering of complex visualizations
+Graceful degradation on slower connections
+Accessibility
+
+Alt text for all images and visualizations
+Keyboard navigation support
+Screen reader compatibility
+Sufficient color contrast for text readability
+Export/Sharing Capabilities
+
+Option to export as PDF
+Easy sharing via link
+Embed capabilities for intranet/SharePoint
+Content Requirements
+Data Sources
+
+Competitive intelligence data from reputable sources
+Company press releases and financial reports
+Industry publications and analyst reports
+Patent databases
+Update Frequency
+
+Designed for quarterly updates
+Date stamps on all data visualizations
+Version control information
+Compliance
+
+All content must comply with pharmaceutical industry regulations
+Proper citation of external sources
+Disclaimer regarding forward-looking statements
