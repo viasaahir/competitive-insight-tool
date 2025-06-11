@@ -32,7 +32,7 @@ export default function ExecutiveSummary() {
                 <img 
                   src={sanofiLogo} 
                   alt="Sanofi" 
-                  className="h-12 w-auto"
+                  className="h-20 w-auto"
                 />
               </div>
             </div>

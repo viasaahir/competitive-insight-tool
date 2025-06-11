@@ -1,75 +1,201 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Progress } from "@/components/ui/progress";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend } from "recharts";
+import { Filter, TrendingUp, Award, Building2 } from "lucide-react";
 import type { Company } from "@shared/schema";
 
-const getCommitmentColor = (level: string) => {
-  switch (level?.toLowerCase()) {
-    case "extensive":
-      return "bg-[var(--pharma-purple-800)]";
-    case "significant":
-      return "bg-[var(--pharma-purple-600)]";
-    case "limited":
-      return "bg-[var(--pharma-purple-400)]";
-    case "minimal":
-      return "bg-[var(--pharma-purple-200)]";
-    default:
-      return "bg-gray-200";
+// Digital AI Transformation Scorecard Data
+const scorecardData = [
+  {
+    company: "Roche",
+    financialInvestment: 25,
+    aiTalent: 23,
+    partnerships: 25,
+    patents: 22,
+    overallScore: 95,
+    category: "Leaders",
+    investmentAmount: "$2.2B+",
+    keyPartnership: "Flatiron ($1.9B)",
+    patentGrowth: "+104%"
+  },
+  {
+    company: "Sanofi", 
+    financialInvestment: 25,
+    aiTalent: 20,
+    partnerships: 25,
+    patents: 20,
+    overallScore: 90,
+    category: "Leaders",
+    investmentAmount: "$300M+",
+    keyPartnership: "Owkin ($180M)",
+    patentGrowth: "Accelerating"
+  },
+  {
+    company: "Novartis",
+    financialInvestment: 24,
+    aiTalent: 22,
+    partnerships: 24,
+    patents: 18,
+    overallScore: 88,
+    category: "Leaders",
+    investmentAmount: "$500M+",
+    keyPartnership: "Microsoft AI Lab",
+    patentGrowth: "Steady"
+  },
+  {
+    company: "Johnson & Johnson",
+    financialInvestment: 22,
+    aiTalent: 23,
+    partnerships: 22,
+    patents: 18,
+    overallScore: 85,
+    category: "Strong",
+    investmentAmount: "Multi-faceted",
+    keyPartnership: "NVIDIA",
+    patentGrowth: "Moderate"
+  },
+  {
+    company: "AstraZeneca",
+    financialInvestment: 21,
+    aiTalent: 20,
+    partnerships: 23,
+    patents: 17,
+    overallScore: 81,
+    category: "Strong",
+    investmentAmount: "High",
+    keyPartnership: "BenevolentAI",
+    patentGrowth: "Selective"
+  },
+  {
+    company: "Pfizer",
+    financialInvestment: 20,
+    aiTalent: 18,
+    partnerships: 19,
+    patents: 16,
+    overallScore: 73,
+    category: "Moderate",
+    investmentAmount: "Medium-High",
+    keyPartnership: "XtalPi",
+    patentGrowth: "Selective"
+  },
+  {
+    company: "Bayer",
+    financialInvestment: 19,
+    aiTalent: 17,
+    partnerships: 21,
+    patents: 14,
+    overallScore: 71,
+    category: "Moderate",
+    investmentAmount: "Medium-High",
+    keyPartnership: "Recursion ($50M)",
+    patentGrowth: "Limited"
+  },
+  {
+    company: "Merck & Co.",
+    financialInvestment: 17,
+    aiTalent: 16,
+    partnerships: 18,
+    patents: 15,
+    overallScore: 66,
+    category: "Moderate",
+    investmentAmount: "Medium",
+    keyPartnership: "Absci ($610M)",
+    patentGrowth: "Conservative"
+  },
+  {
+    company: "AbbVie",
+    financialInvestment: 15,
+    aiTalent: 15,
+    partnerships: 16,
+    patents: 13,
+    overallScore: 59,
+    category: "Emerging",
+    investmentAmount: "Medium-Low",
+    keyPartnership: "Focused approach",
+    patentGrowth: "Limited"
   }
+];
+
+const getScoreColor = (score: number) => {
+  if (score >= 85) return "text-green-600 bg-green-50";
+  if (score >= 70) return "text-blue-600 bg-blue-50";
+  if (score >= 60) return "text-yellow-600 bg-yellow-50";
+  return "text-orange-600 bg-orange-50";
 };
 
 const getCategoryColor = (category: string) => {
   switch (category) {
-    case "disruptors":
-      return "border-l-[var(--pharma-purple-600)]";
-    case "integrators":
-      return "border-l-[var(--pharma-purple-400)]";
-    case "followers":
-      return "border-l-[var(--pharma-purple-200)]";
-    default:
-      return "border-l-gray-300";
+    case "Leaders": return "#22c55e";
+    case "Strong": return "#3b82f6";
+    case "Moderate": return "#eab308";
+    case "Emerging": return "#f97316";
+    default: return "#6b7280";
   }
-};
-
-const getCategoryBg = (category: string) => {
-  switch (category) {
-    case "disruptors":
-      return "bg-[var(--pharma-purple-50)]";
-    case "integrators":
-      return "bg-[var(--pharma-purple-100)]";
-    case "followers":
-      return "bg-[var(--pharma-purple-50)]";
-    default:
-      return "bg-gray-50";
-  }
-};
-
-const getCategoryDot = (category: string) => {
-  switch (category) {
-    case "disruptors":
-      return "bg-[var(--pharma-purple-600)]";
-    case "integrators":
-      return "bg-[var(--pharma-purple-400)]";
-    case "followers":
-      return "bg-[var(--pharma-purple-200)]";
-    default:
-      return "bg-gray-400";
-  }
-};
-
-const categoryLabels = {
-  disruptors: "Digital Disruptors",
-  integrators: "Digital Integrators", 
-  followers: "Digital Followers"
 };
 
 export default function MaturityAssessment() {
+  const [scoreFilter, setScoreFilter] = useState("");
   const [companyFilter, setCompanyFilter] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
+  const [subcategoryFilter, setSubcategoryFilter] = useState("");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const { data: companies = [], isLoading } = useQuery<Company[]>({
     queryKey: ["/api/companies"],
   });
+
+  // Filter and process data
+  const filteredData = useMemo(() => {
+    return scorecardData.filter(item => {
+      const matchesSearch = !searchQuery || 
+        item.company.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.keyPartnership.toLowerCase().includes(searchQuery.toLowerCase());
+      
+      const matchesScore = !scoreFilter || 
+        (scoreFilter === "leaders" && item.overallScore >= 85) ||
+        (scoreFilter === "strong" && item.overallScore >= 70 && item.overallScore < 85) ||
+        (scoreFilter === "moderate" && item.overallScore >= 60 && item.overallScore < 70) ||
+        (scoreFilter === "emerging" && item.overallScore < 60);
+      
+      const matchesCategory = !categoryFilter || item.category.toLowerCase() === categoryFilter;
+      
+      const matchesCompany = !companyFilter || item.company === companyFilter;
+      
+      const matchesSubcategory = !subcategoryFilter ||
+        (subcategoryFilter === "investment" && item.financialInvestment >= 20) ||
+        (subcategoryFilter === "talent" && item.aiTalent >= 20) ||
+        (subcategoryFilter === "partnerships" && item.partnerships >= 20) ||
+        (subcategoryFilter === "patents" && item.patents >= 18);
+      
+      return matchesSearch && matchesScore && matchesCategory && matchesCompany && matchesSubcategory;
+    });
+  }, [searchQuery, scoreFilter, categoryFilter, companyFilter, subcategoryFilter]);
+
+  // Prepare chart data
+  const chartData = filteredData.map(item => ({
+    name: item.company,
+    overall: item.overallScore,
+    investment: item.financialInvestment,
+    talent: item.aiTalent,
+    partnerships: item.partnerships,
+    patents: item.patents,
+    category: item.category
+  }));
+
+  const categoryDistribution = scorecardData.reduce((acc, item) => {
+    acc[item.category] = (acc[item.category] || 0) + 1;
+    return acc;
+  }, {} as Record<string, number>);
+
+  const pieData = Object.entries(categoryDistribution).map(([category, count]) => ({
+    name: category,
+    value: count,
+    color: getCategoryColor(category)
+  }));
 
   if (isLoading) {
     return (
@@ -85,404 +211,293 @@ export default function MaturityAssessment() {
     );
   }
 
-  // Group companies by category
-  const companiesByCategory = companies.reduce((acc, company) => {
-    if (!acc[company.category]) {
-      acc[company.category] = [];
-    }
-    acc[company.category].push(company);
-    return acc;
-  }, {} as Record<string, Company[]>);
-
-  // Filter companies based on selected filters
-  let filteredCompanies = companies;
-  if (companyFilter && companyFilter !== "all") {
-    filteredCompanies = filteredCompanies.filter(c => c.category === companyFilter);
-  }
-
   return (
     <section id="maturity-assessment" className="section-padding bg-gray-50">
       <div className="max-w-7xl mx-auto">
         <h2 className="text-4xl font-bold text-[var(--pharma-purple-900)] mb-4">
           Overall 2024 Digital Maturity and 2025 External Digital Initiatives Trend Evaluation of Large-Cap Pharmaceuticals Companies
         </h2>
-        <p className="text-xl text-gray-600 mb-12">Interactive assessment matrix showing commitment levels across key digital categories</p>
+        <p className="text-xl text-gray-600 mb-12">Executive dashboard with interactive visualizations and comprehensive filtering</p>
 
-        {/* Key Insights Summary */}
-        <div className="grid md:grid-cols-3 gap-6 mb-8">
-          <div className="bg-white rounded-xl p-6 shadow-lg">
-            <h3 className="text-lg font-bold text-green-800 mb-2">AI Transformation Leaders</h3>
-            <div className="text-sm text-gray-600">
-              <div>Roche (95/100) - Massive $2.2B+ investment</div>
-              <div>Sanofi (90/100) - Strategic partnerships leader</div>
-              <div>Novartis (88/100) - Microsoft AI Innovation Lab</div>
+        {/* Executive Summary Cards */}
+        <div className="grid md:grid-cols-4 gap-6 mb-8">
+          <div className="bg-white rounded-xl p-6 shadow-lg border-l-4 border-green-500">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">Average Score</p>
+                <p className="text-3xl font-bold text-green-600">{Math.round(scorecardData.reduce((sum, item) => sum + item.overallScore, 0) / scorecardData.length)}/100</p>
+              </div>
+              <Award className="h-8 w-8 text-green-500" />
             </div>
           </div>
-          <div className="bg-white rounded-xl p-6 shadow-lg">
-            <h3 className="text-lg font-bold text-blue-800 mb-2">Investment Highlights</h3>
-            <div className="text-sm text-gray-600">
-              <div>• Roche: $1.9B Flatiron Health acquisition</div>
-              <div>• Sanofi: $180M equity in Owkin</div>
-              <div>• Novartis: $500M+ AI lab commitment</div>
+          <div className="bg-white rounded-xl p-6 shadow-lg border-l-4 border-blue-500">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">Leaders</p>
+                <p className="text-3xl font-bold text-blue-600">{scorecardData.filter(item => item.overallScore >= 85).length}</p>
+              </div>
+              <TrendingUp className="h-8 w-8 text-blue-500" />
             </div>
           </div>
-          <div className="bg-white rounded-xl p-6 shadow-lg">
-            <h3 className="text-lg font-bold text-purple-800 mb-2">Key Trends</h3>
-            <div className="text-sm text-gray-600">
-              <div>• Patent filings up 104% (Roche)</div>
-              <div>• Strategic M&A accelerating</div>
-              <div>• Chief Digital Officer appointments</div>
+          <div className="bg-white rounded-xl p-6 shadow-lg border-l-4 border-yellow-500">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">Developing</p>
+                <p className="text-3xl font-bold text-yellow-600">{scorecardData.filter(item => item.overallScore >= 60 && item.overallScore < 85).length}</p>
+              </div>
+              <Building2 className="h-8 w-8 text-yellow-500" />
+            </div>
+          </div>
+          <div className="bg-white rounded-xl p-6 shadow-lg border-l-4 border-orange-500">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">Emerging</p>
+                <p className="text-3xl font-bold text-orange-600">{scorecardData.filter(item => item.overallScore < 60).length}</p>
+              </div>
+              <Filter className="h-8 w-8 text-orange-500" />
             </div>
           </div>
         </div>
 
-        {/* Digital AI Transformation Scorecard */}
-        <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
+        {/* Advanced Filter Controls */}
+        <div className="bg-white rounded-xl p-6 shadow-lg mb-8">
+          <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+            <Filter className="h-5 w-5 mr-2 text-[var(--pharma-purple-600)]" />
+            Executive Filters & Search
+          </h3>
+          <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <Input
+              placeholder="Search companies..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="md:col-span-2"
+            />
+            <Select value={scoreFilter} onValueChange={setScoreFilter}>
+              <SelectTrigger>
+                <SelectValue placeholder="Score Range" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Scores</SelectItem>
+                <SelectItem value="leaders">Leaders (85-100)</SelectItem>
+                <SelectItem value="strong">Strong (70-84)</SelectItem>
+                <SelectItem value="moderate">Moderate (60-79)</SelectItem>
+                <SelectItem value="emerging">Emerging (50-69)</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+              <SelectTrigger>
+                <SelectValue placeholder="Category" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Categories</SelectItem>
+                <SelectItem value="leaders">Leaders</SelectItem>
+                <SelectItem value="strong">Strong</SelectItem>
+                <SelectItem value="moderate">Moderate</SelectItem>
+                <SelectItem value="emerging">Emerging</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select value={companyFilter} onValueChange={setCompanyFilter}>
+              <SelectTrigger>
+                <SelectValue placeholder="Company" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="">All Companies</SelectItem>
+                {scorecardData.map(item => (
+                  <SelectItem key={item.company} value={item.company}>{item.company}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select value={subcategoryFilter} onValueChange={setSubcategoryFilter}>
+              <SelectTrigger>
+                <SelectValue placeholder="Subcategory" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="">All Subcategories</SelectItem>
+                <SelectItem value="investment">High Investment (20+)</SelectItem>
+                <SelectItem value="talent">Strong Talent (20+)</SelectItem>
+                <SelectItem value="partnerships">Active Partnerships (20+)</SelectItem>
+                <SelectItem value="patents">Patent Leaders (18+)</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          {(searchQuery || scoreFilter || categoryFilter || companyFilter || subcategoryFilter) && (
+            <div className="flex items-center gap-2 mt-4">
+              <span className="text-sm text-gray-600">Active filters:</span>
+              {searchQuery && <Badge variant="secondary">Search: {searchQuery}</Badge>}
+              {scoreFilter && <Badge variant="secondary">Score: {scoreFilter}</Badge>}
+              {categoryFilter && <Badge variant="secondary">Category: {categoryFilter}</Badge>}
+              {companyFilter && <Badge variant="secondary">Company: {companyFilter}</Badge>}
+              {subcategoryFilter && <Badge variant="secondary">Subcategory: {subcategoryFilter}</Badge>}
+              <button 
+                onClick={() => {
+                  setSearchQuery("");
+                  setScoreFilter("");
+                  setCategoryFilter("");
+                  setCompanyFilter("");
+                  setSubcategoryFilter("");
+                }}
+                className="text-sm text-[var(--pharma-purple-600)] hover:underline ml-2"
+              >
+                Clear all
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Visualization Dashboard */}
+        <div className="grid lg:grid-cols-3 gap-8 mb-8">
+          {/* Overall Scores Bar Chart */}
+          <div className="lg:col-span-2 bg-white rounded-xl p-6 shadow-lg">
+            <h3 className="text-lg font-semibold text-gray-800 mb-4">Overall Digital AI Transformation Scores</h3>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={chartData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="name" angle={-45} textAnchor="end" height={80} />
+                <YAxis />
+                <Tooltip formatter={(value, name) => [value, name === 'overall' ? 'Overall Score' : name]} />
+                <Bar dataKey="overall" fill="#8b5cf6" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* Category Distribution Pie Chart */}
+          <div className="bg-white rounded-xl p-6 shadow-lg">
+            <h3 className="text-lg font-semibold text-gray-800 mb-4">Category Distribution</h3>
+            <ResponsiveContainer width="100%" height={300}>
+              <PieChart>
+                <Pie
+                  data={pieData}
+                  dataKey="value"
+                  nameKey="name"
+                  cx="50%"
+                  cy="50%"
+                  outerRadius={80}
+                  label={({ name, value }) => `${name}: ${value}`}
+                >
+                  {pieData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.color} />
+                  ))}
+                </Pie>
+                <Tooltip />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* Detailed Performance Matrix */}
+        <div className="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+          <div className="p-6 bg-[var(--pharma-purple-600)] text-white">
+            <h3 className="text-xl font-semibold">Detailed Performance Matrix ({filteredData.length} companies)</h3>
+          </div>
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead>
-                <tr className="bg-[var(--pharma-purple-600)] text-white">
-                  <th className="px-6 py-4 text-left font-semibold min-w-40">Company</th>
-                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">Financial Investment in AI</th>
-                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">AI Talent & Hiring</th>
-                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">AI/Digital Partnerships & M&A</th>
-                  <th className="px-4 py-4 text-center font-semibold bg-[var(--pharma-purple-500)] min-w-32">AI-Related Patent Filings</th>
-                  <th className="px-4 py-4 text-center font-semibold min-w-32">Overall Digital AI Score</th>
+              <thead className="bg-gray-50">
+                <tr>
+                  <th className="px-6 py-4 text-left font-semibold text-gray-900">Company</th>
+                  <th className="px-4 py-4 text-center font-semibold text-gray-900">Overall Score</th>
+                  <th className="px-4 py-4 text-center font-semibold text-gray-900">Financial Investment</th>
+                  <th className="px-4 py-4 text-center font-semibold text-gray-900">AI Talent</th>
+                  <th className="px-4 py-4 text-center font-semibold text-gray-900">Partnerships</th>
+                  <th className="px-4 py-4 text-center font-semibold text-gray-900">Patents</th>
+                  <th className="px-4 py-4 text-center font-semibold text-gray-900">Key Partnership</th>
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4 font-medium">Roche</td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">25/25</span>
-                      <span className="text-xs text-gray-600">Massive ($2.2B+)</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">23/25</span>
-                      <span className="text-xs text-gray-600">Strong AI Leadership</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">25/25</span>
-                      <span className="text-xs text-gray-600">Flatiron ($1.9B)</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">22/25</span>
-                      <span className="text-xs text-gray-600">+104% Growth</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="bg-green-100 rounded-lg p-2">
-                      <span className="font-bold text-xl text-green-800">95/100</span>
-                    </div>
-                  </td>
-                </tr>
-                <tr className="border-b hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4 font-medium">Sanofi</td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">25/25</span>
-                      <span className="text-xs text-gray-600">Very High ($300M+)</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">20/25</span>
-                      <span className="text-xs text-gray-600">Growing Teams</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">25/25</span>
-                      <span className="text-xs text-gray-600">Owkin ($180M)</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">20/25</span>
-                      <span className="text-xs text-gray-600">Accelerating</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="bg-green-100 rounded-lg p-2">
-                      <span className="font-bold text-xl text-green-800">90/100</span>
-                    </div>
-                  </td>
-                </tr>
-                <tr className="border-b hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4 font-medium">Novartis</td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">24/25</span>
-                      <span className="text-xs text-gray-600">Very High ($500M+)</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">22/25</span>
-                      <span className="text-xs text-gray-600">Early Mover</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">24/25</span>
-                      <span className="text-xs text-gray-600">Microsoft AI Lab</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">18/25</span>
-                      <span className="text-xs text-gray-600">Steady Growth</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="bg-green-100 rounded-lg p-2">
-                      <span className="font-bold text-xl text-green-800">88/100</span>
-                    </div>
-                  </td>
-                </tr>
-                <tr className="border-b hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4 font-medium">Johnson & Johnson</td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">22/25</span>
-                      <span className="text-xs text-gray-600">High (Multi-faceted)</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">23/25</span>
-                      <span className="text-xs text-gray-600">AI Collaboration Hub</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">22/25</span>
-                      <span className="text-xs text-gray-600">NVIDIA Partnership</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">18/25</span>
-                      <span className="text-xs text-gray-600">Moderate Activity</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="bg-blue-100 rounded-lg p-2">
-                      <span className="font-bold text-xl text-blue-800">85/100</span>
-                    </div>
-                  </td>
-                </tr>
-                <tr className="border-b hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4 font-medium">AstraZeneca</td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">21/25</span>
-                      <span className="text-xs text-gray-600">High (Undisclosed)</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">20/25</span>
-                      <span className="text-xs text-gray-600">In-house AI Unit</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">23/25</span>
-                      <span className="text-xs text-gray-600">BenevolentAI</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">17/25</span>
-                      <span className="text-xs text-gray-600">Selective Focus</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="bg-blue-100 rounded-lg p-2">
-                      <span className="font-bold text-xl text-blue-800">81/100</span>
-                    </div>
-                  </td>
-                </tr>
-                <tr className="border-b hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4 font-medium">Pfizer</td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">20/25</span>
-                      <span className="text-xs text-gray-600">Medium-High</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">18/25</span>
-                      <span className="text-xs text-gray-600">Growing Teams</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">19/25</span>
-                      <span className="text-xs text-gray-600">XtalPi Partnership</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">16/25</span>
-                      <span className="text-xs text-gray-600">Selective Filings</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="bg-yellow-100 rounded-lg p-2">
-                      <span className="font-bold text-xl text-yellow-800">73/100</span>
-                    </div>
-                  </td>
-                </tr>
-                <tr className="border-b hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4 font-medium">Bayer</td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">19/25</span>
-                      <span className="text-xs text-gray-600">Medium-High</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">17/25</span>
-                      <span className="text-xs text-gray-600">Digital Innovation</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">21/25</span>
-                      <span className="text-xs text-gray-600">Recursion ($50M)</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">14/25</span>
-                      <span className="text-xs text-gray-600">Limited Activity</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="bg-yellow-100 rounded-lg p-2">
-                      <span className="font-bold text-xl text-yellow-800">71/100</span>
-                    </div>
-                  </td>
-                </tr>
-                <tr className="border-b hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4 font-medium">Merck & Co.</td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">17/25</span>
-                      <span className="text-xs text-gray-600">Medium</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">16/25</span>
-                      <span className="text-xs text-gray-600">Chief Data Officer</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">18/25</span>
-                      <span className="text-xs text-gray-600">Absci ($610M)</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">15/25</span>
-                      <span className="text-xs text-gray-600">Conservative</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="bg-yellow-100 rounded-lg p-2">
-                      <span className="font-bold text-xl text-yellow-800">66/100</span>
-                    </div>
-                  </td>
-                </tr>
-                <tr className="border-b hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4 font-medium">AbbVie</td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">15/25</span>
-                      <span className="text-xs text-gray-600">Medium-Low</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">15/25</span>
-                      <span className="text-xs text-gray-600">AI Advisory Council</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">16/25</span>
-                      <span className="text-xs text-gray-600">Focused Approach</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="flex flex-col items-center">
-                      <span className="font-bold text-lg">13/25</span>
-                      <span className="text-xs text-gray-600">Limited Filings</span>
-                    </div>
-                  </td>
-                  <td className="px-4 py-4 text-center">
-                    <div className="bg-orange-100 rounded-lg p-2">
-                      <span className="font-bold text-xl text-orange-800">59/100</span>
-                    </div>
-                  </td>
-                </tr>
+                {filteredData.map((item, index) => (
+                  <tr key={item.company} className={`border-b hover:bg-gray-50 transition-colors ${index % 2 === 0 ? 'bg-white' : 'bg-gray-25'}`}>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center">
+                        <div className={`w-3 h-3 rounded-full mr-3`} style={{ backgroundColor: getCategoryColor(item.category) }}></div>
+                        <div>
+                          <div className="font-medium text-gray-900">{item.company}</div>
+                          <div className="text-sm text-gray-500">{item.category}</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 text-center">
+                      <div className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold ${getScoreColor(item.overallScore)}`}>
+                        {item.overallScore}/100
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 text-center">
+                      <div className="space-y-1">
+                        <Progress value={(item.financialInvestment / 25) * 100} className="h-2" />
+                        <span className="text-sm font-medium">{item.financialInvestment}/25</span>
+                        <div className="text-xs text-gray-500">{item.investmentAmount}</div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 text-center">
+                      <div className="space-y-1">
+                        <Progress value={(item.aiTalent / 25) * 100} className="h-2" />
+                        <span className="text-sm font-medium">{item.aiTalent}/25</span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 text-center">
+                      <div className="space-y-1">
+                        <Progress value={(item.partnerships / 25) * 100} className="h-2" />
+                        <span className="text-sm font-medium">{item.partnerships}/25</span>
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 text-center">
+                      <div className="space-y-1">
+                        <Progress value={(item.patents / 25) * 100} className="h-2" />
+                        <span className="text-sm font-medium">{item.patents}/25</span>
+                        <div className="text-xs text-gray-500">{item.patentGrowth}</div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-4 text-center">
+                      <div className="text-sm font-medium text-gray-900">{item.keyPartnership}</div>
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
-          
-          {/* Legend */}
-          <div className="p-6 bg-gray-50 border-t">
-            <h4 className="font-semibold text-gray-800 mb-4">Digital AI Transformation Scorecard Legend</h4>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <h5 className="font-medium text-gray-700 mb-3">Overall Score Ranges:</h5>
-                <div className="space-y-2">
-                  <div className="flex items-center">
-                    <div className="w-4 h-4 bg-green-600 rounded mr-2"></div>
-                    <span className="text-sm">Leaders (85-100): Comprehensive AI transformation</span>
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-4 h-4 bg-blue-600 rounded mr-2"></div>
-                    <span className="text-sm">Strong (70-84): Advanced digital initiatives</span>
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-4 h-4 bg-yellow-600 rounded mr-2"></div>
-                    <span className="text-sm">Moderate (60-79): Developing capabilities</span>
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-4 h-4 bg-orange-600 rounded mr-2"></div>
-                    <span className="text-sm">Emerging (50-69): Early-stage adoption</span>
-                  </div>
-                </div>
+        </div>
+
+        {/* Executive Insights & Legend */}
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="bg-white rounded-xl p-6 shadow-lg">
+            <h3 className="text-lg font-semibold text-gray-800 mb-4">Executive Insights</h3>
+            <div className="space-y-4">
+              <div className="p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
+                <h4 className="font-semibold text-green-800">Top Performers</h4>
+                <p className="text-sm text-green-700">Roche, Sanofi, and Novartis lead with comprehensive AI strategies and significant investments.</p>
               </div>
-              <div>
-                <h5 className="font-medium text-gray-700 mb-3">Assessment Criteria (Each scored 1-25):</h5>
-                <div className="space-y-1 text-sm text-gray-600">
-                  <div>• Financial Investment in AI programs and digital transformation</div>
-                  <div>• AI Talent & Hiring (leadership, teams, Chief Digital Officers)</div>
-                  <div>• AI/Digital Partnerships & M&A activity and strategic alliances</div>
-                  <div>• AI-Related Patent Filings and intellectual property development</div>
-                </div>
+              <div className="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                <h4 className="font-semibold text-blue-800">Investment Leaders</h4>
+                <p className="text-sm text-blue-700">Total industry investment exceeds $5B+ with focus on strategic partnerships and acquisitions.</p>
+              </div>
+              <div className="p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-500">
+                <h4 className="font-semibold text-yellow-800">Growth Opportunities</h4>
+                <p className="text-sm text-yellow-700">Patent filing acceleration and talent acquisition remain key competitive advantages.</p>
               </div>
             </div>
-            <div className="mt-4 p-3 bg-blue-50 rounded-lg">
-              <p className="text-sm text-blue-800">
-                <strong>Methodology:</strong> Assessment based on publicly available financial data, partnership announcements, 
-                patent filings, and talent acquisition patterns from 2023-2024. Scores reflect relative positioning among 
-                nine major pharmaceutical companies with market cap &gt; $100B.
+          </div>
+
+          <div className="bg-white rounded-xl p-6 shadow-lg">
+            <h3 className="text-lg font-semibold text-gray-800 mb-4">Assessment Methodology</h3>
+            <div className="space-y-3">
+              <div className="flex items-center">
+                <div className="w-4 h-4 bg-green-500 rounded mr-3"></div>
+                <span className="text-sm">Leaders (85-100): Comprehensive AI transformation with significant investments</span>
+              </div>
+              <div className="flex items-center">
+                <div className="w-4 h-4 bg-blue-500 rounded mr-3"></div>
+                <span className="text-sm">Strong (70-84): Advanced digital initiatives with strategic focus</span>
+              </div>
+              <div className="flex items-center">
+                <div className="w-4 h-4 bg-yellow-500 rounded mr-3"></div>
+                <span className="text-sm">Moderate (60-79): Developing capabilities with targeted investments</span>
+              </div>
+              <div className="flex items-center">
+                <div className="w-4 h-4 bg-orange-500 rounded mr-3"></div>
+                <span className="text-sm">Emerging (50-69): Early-stage adoption with foundational initiatives</span>
+              </div>
+            </div>
+            <div className="mt-4 p-3 bg-gray-50 rounded-lg">
+              <p className="text-xs text-gray-600">
+                <strong>Data Sources:</strong> Public financial filings, partnership announcements, patent databases, and talent acquisition reports (2023-2024)
               </p>
             </div>
           </div>
