@@ -230,41 +230,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           answer = `Roche leads the industry with a digital maturity score of ${roche.digitalMaturityScore}/100. The company excels in strategic AI partnerships, including collaborations with Caris Life Sciences for AI-based platform development and novel cancer target identification.`;
         }
       } else if (lowerQuery.includes('executive summary') || lowerQuery.includes('overview') || lowerQuery.includes('industry summary')) {
-        answer = `**EXECUTIVE SUMMARY: PHARMA AI TRANSFORMATION**
-
-
-**Market Leaders:**
-
-• Roche (${companies.find(c => c.name === 'Roche')?.digitalMaturityScore || 77}/100) - Industry frontrunner
-
-• J&J, Novartis, Sanofi - Close competitors
-
-• Digital divide widening between leaders and laggards
-
-
-**Investment Highlights:**
-
-• $1.9B: Roche acquires Flatiron Health
-
-• $5.2B: Sanofi partners with Exscientia
-
-• $1.2B: Sanofi-Insilico Medicine deal
-
-
-**Strategic Imperatives:**
-
-• AI-driven drug discovery (faster R&D cycles)
-
-• Clinical trial optimization (cost reduction)
-
-• Tech giant partnerships (Google, Microsoft, Amazon)
-
-
-**Bottom Line:**
-
-95% of pharma investing in AI. Market opportunity: $350-410B by 2025. 
-
-Only 3 of top 50 companies made AI acquisitions - significant consolidation opportunity ahead.`;
+        answer = `The U.S. pharmaceutical industry is rapidly embracing AI across drug discovery, clinical trials, manufacturing, and patient engagement. Companies like Roche, Johnson & Johnson, Novartis, and Sanofi lead in digital maturity, with major investments and partnerships driving innovation. Tech giants like Google, Microsoft, and Amazon are entering the space, collaborating with pharma firms to enhance AI capabilities. While most focus remains on in-house development and partnerships, AI-driven acquisitions remain rare. With 95% of pharma companies investing in AI, the technology is expected to deliver up to $410 billion in annual value by 2025.`;
       } else {
         const avgScore = Math.round(companies.reduce((sum, c) => sum + c.digitalMaturityScore, 0) / companies.length);
         answer = `Based on our competitive intelligence analysis of ${companies.length} large-cap pharmaceutical companies, the industry shows strong digital transformation momentum with an average score of ${avgScore}/100. Key trends include strategic AI partnerships, significant R&D investments, and accelerated patent filing in digital health technologies.`;
