@@ -230,36 +230,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
           answer = `Roche leads the industry with a digital maturity score of ${roche.digitalMaturityScore}/100. The company excels in strategic AI partnerships, including collaborations with Caris Life Sciences for AI-based platform development and novel cancer target identification.`;
         }
       } else if (lowerQuery.includes('executive summary') || lowerQuery.includes('overview') || lowerQuery.includes('industry summary')) {
-        answer = `**PHARMACEUTICAL DIGITAL TRANSFORMATION EXECUTIVE SUMMARY**
+        answer = `The U.S. pharmaceutical industry is accelerating its digital transformation, with AI now at the core of R&D, clinical trials, manufacturing, and patient engagement strategies.
 
-The U.S. pharmaceutical industry is accelerating its digital transformation, with AI now at the core of R&D, clinical trials, manufacturing, and patient engagement strategies.
+1. Digital Maturity Rankings: Roche leads in overall AI readiness (${companies.find(c => c.name === 'Roche')?.digitalMaturityScore || 77}/100), closely followed by Johnson & Johnson, Novartis, and Sanofi. Each is scored on investment, talent, partnerships, and patents.
 
-**📊 Digital Maturity Rankings:**
-• Roche leads in overall AI readiness (${companies.find(c => c.name === 'Roche')?.digitalMaturityScore || 95}/100)
-• Followed by Johnson & Johnson, Novartis, and Sanofi
-• Scored on investment, talent, partnerships, and patents
+2. Surging AI Investments: Pharma has seen an explosion of AI-focused deals – from Roche's $1.9B purchase of Flatiron Health for real-world cancer data to Sanofi's partnerships worth up to $5.2B with Exscientia and $1.2B with Insilico Medicine.
 
-**💰 Surging AI Investments:**
-• Roche's $1.9B purchase of Flatiron Health for real-world cancer data
-• Sanofi's partnerships worth up to $5.2B with Exscientia 
-• $1.2B partnership with Insilico Medicine
+3. Tech Giants' Impact: Google's health data prowess, Microsoft's AI cloud tools, and Amazon's foray into pharmacy are injecting new competition. Pharma companies are teaming up with Big Tech on AI projects (e.g. Novartis with Microsoft).
 
-**🔧 Tech Giants' Impact:**
-• Google: Health data prowess and AI platforms
-• Microsoft: AI cloud tools (partnering with Novartis)
-• Amazon: Pharmacy and cloud services expansion
+4. Focus Areas: Major investment is concentrated in AI-driven drug discovery, clinical trial optimization, smart manufacturing, and patient engagement. Patent trends show pharma companies aggressively filing AI-related patents, though only 3 of the top 50 pharmas have made AI startup acquisitions.
 
-**🎯 Key Focus Areas:**
-• AI-driven drug discovery (faster molecule design)
-• Clinical trial optimization (patient recruitment & data analysis)
-• Smart manufacturing (automated production)
-• Patient engagement (digital health apps & AI assistants)
-
-**📈 Key Statistics:**
-• 95% of pharmaceutical companies investing in AI capabilities
-• Potential $350–$410 billion in annual value by 2025
-• Only 3 of top 50 pharmas made AI startup acquisitions
-• 5 companies account for 50%+ of all AI investments since 2018`;
+5. Key Stat: 95% of pharmaceutical companies report investing in AI capabilities, and AI applications could generate up to $350–$410 billion in annual value for the industry by 2025.`;
       } else {
         const avgScore = Math.round(companies.reduce((sum, c) => sum + c.digitalMaturityScore, 0) / companies.length);
         answer = `Based on our competitive intelligence analysis of ${companies.length} large-cap pharmaceutical companies, the industry shows strong digital transformation momentum with an average score of ${avgScore}/100. Key trends include strategic AI partnerships, significant R&D investments, and accelerated patent filing in digital health technologies.`;
